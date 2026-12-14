@@ -25,3 +25,13 @@ frame.appendChild(display);
 frame.appendChild(controls);
 controls.appendChild(joystickL);
 controls.appendChild(joystickR);
+
+function grid16() {
+  for (let i = 0; i < 256; i++) {
+    const square = document.createElement('div');
+    square.classList.add('square');
+    display.appendChild(square);
+  }
+}
+
+grid16();
