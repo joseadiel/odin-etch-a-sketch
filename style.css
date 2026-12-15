@@ -57,15 +57,29 @@ body {
 
 .display {
   background-color: #afafb0;
-  border: 4px solid black;
+  border: 3px solid black;
   width: 570px;
   height: 370px;
   display: flex;
   flex-wrap: wrap;
 }
 
-.square {
+.square16 {
   border: 1px solid black;
   width: 6.25%;
   height: 6.25%;
+}
+
+.square64 {
+  border: 1px solid black;
+  width: 1.5625%;
+  height: 1.5625%;
+}
+
+.change {
+  background-color: #dad8e5;
+  border-style: groove;
+  font-size: 1.3rem;
+  padding: 8px 12px;
+  border-radius: 8px;
 }
