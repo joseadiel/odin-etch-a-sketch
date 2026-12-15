@@ -31,6 +31,9 @@ function grid16() {
     const square = document.createElement('div');
     square.classList.add('square');
     display.appendChild(square);
+    square.addEventListener('mousemove', () => {
+      square.style.backgroundColor = '#2e3233';
+    });
   }
 }
 
