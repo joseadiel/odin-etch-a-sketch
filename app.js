@@ -31,41 +31,33 @@ controls.appendChild(joystickL);
 controls.appendChild(btn);
 controls.appendChild(joystickR);
 
-function grid16() {
-  display.innerHTML = '';
-  for (let i = 0; i < 256; i++) {
-    const square16 = document.createElement('div');
-    square16.classList.add('square16');
-    display.appendChild(square16);
-    square16.addEventListener('mousemove', () => {
-      square16.style.backgroundColor = '#2e3233';
-    });
-  }
+function RGB() {
+  const r = Math.floor(Math.random() * 256);
+  const g = Math.floor(Math.random() * 256);
+  const b = Math.floor(Math.random() * 256);
+  return `rgb(${r}, ${g}, ${b})`;
 }
 
-function grid64() {
+function createGrid(sizeCells) {
   display.innerHTML = '';
-  for (let i = 0; i < 4096; i++) {
-    const square64 = document.createElement('div');
-    square64.classList.add('square64');
-    display.appendChild(square64);
-    square64.addEventListener('mousemove', () => {
-      square64.style.backgroundColor = '#2e3233';
+  const totalCells = sizeCells * sizeCells;
+  const percentageCells = 100 / sizeCells;
+
+  for (let i = 0; i < totalCells; i++) {
+    const cell = document.createElement('div');
+    cell.classList.add('cell');
+
+    cell.style.width = `${percentageCells}%`;
+    cell.style.height = `${percentageCells}%`;
+
+    cell.addEventListener('mousemove', () => {
+      cell.style.backgroundColor = RGB();
     });
+    display.appendChild(cell);
   }
 }
 
 btn.addEventListener('click', () => {
-  let user = prompt('Choose your desired grid size: (16, 64)');
-  switch (user) {
-    case '16':
-      grid16();
-      break;
-    case '64':
-      grid64();
-      break;
-    default:
-      alert('Error');
-      break;
-  }
+  let user = Number(prompt('Choose your desired grid size:'));
+  createGrid(user);
 });

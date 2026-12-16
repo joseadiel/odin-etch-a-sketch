@@ -56,24 +56,16 @@ body {
 }
 
 .display {
+  display: flex;
+  flex-wrap: wrap;
   background-color: #afafb0;
   border: 3px solid black;
   width: 570px;
   height: 370px;
-  display: flex;
-  flex-wrap: wrap;
 }
 
-.square16 {
+.cell {
   border: 1px solid black;
-  width: 6.25%;
-  height: 6.25%;
-}
-
-.square64 {
-  border: 1px solid black;
-  width: 1.5625%;
-  height: 1.5625%;
 }
 
 .change {
